@@ -1,7 +1,7 @@
 variable "aws_region" {
   description = "AWS region"
   type        = string
-  default     = "us-east-1"
+  default     = "ap-south-1"
 }
 
 variable "environment" {
@@ -101,7 +101,7 @@ variable "enable_monitoring" {
 }
 
 variable "shared_execution_role_arn" {
-  description = "Shared IAM role ARN used for ECS task execution and task role"
+  description = "Optional shared IAM role ARN used for ECS task execution and task role. Leave empty to let module create roles."
   type        = string
-  default     = "arn:aws:iam::147997138755:role/jenkins-cicd-role"
+  default     = ""
 }

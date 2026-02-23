@@ -116,6 +116,26 @@ resource "aws_iam_role_policy_attachment" "ecs_task_execution" {
   policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
 }
 
+resource "aws_iam_role_policy" "ecs_task_execution_secrets" {
+  count = var.execution_role_arn != null && var.execution_role_arn != "" ? 0 : 1
+  name  = "${var.service_name}-execution-secrets-policy"
+  role  = aws_iam_role.ecs_task_execution[0].id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "secretsmanager:GetSecretValue",
+          "kms:Decrypt"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
+
 resource "aws_iam_role" "ecs_task" {
   count = var.task_role_arn != null && var.task_role_arn != "" ? 0 : 1
   name  = "${var.service_name}-task-role"
